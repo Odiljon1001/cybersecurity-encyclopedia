@@ -1,10 +1,9 @@
-/// <reference types="vitest/config" />
-import { defineConfig } from 'vitest/config'; // <-- Важно: импорт из vitest, а не из vite!
+/// <reference types="vitest" />
+import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { fileURLToPath, URL } from 'node:url';
 
 export default defineConfig({
-  // Nisbiy yo‘l: GitHub Pages'dagi /repo-nomi/ ichida ham ishlaydi (HashRouter bilan birga)
   base: './',
   plugins: [react()],
   resolve: {
