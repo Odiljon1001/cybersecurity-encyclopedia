@@ -156,7 +156,6 @@ export default function AdminPage() {
       </div>
 
       <section aria-labelledby="ed-h" className="card space-y-4 p-4">
-<<<<<<< HEAD
         <h2 id="ed-h" className="text-lg font-semibold">
           1. Mavzuni tahrirlash
         </h2>
@@ -174,19 +173,6 @@ export default function AdminPage() {
           options={[
             { value: '', label: '— tanlang —' },
             ...matches.map((e) => ({ value: e.id, label: `${e.n} (${e.id})` })),
-=======
-        <h2 id="ed-h" className="text-lg font-semibold">1. Mavzuni tahrirlash</h2>
-        <InputField label="Qidirish (nom yoki ID)" value={query} onChange={(e) => setQuery(e.target.value)} maxLength={60} />
-        
-        {/* ИСПРАВЛЕНО ЗДЕСЬ: используем options вместо <option> */}
-        <SelectField 
-          label={`Mavzu (${matches.length} ta ko‘rsatilmoqda)`} 
-          value={selectedId} 
-          onChange={(e) => setSelectedId(e.target.value)}
-          options={[
-            { value: '', label: '— tanlang —' },
-            ...matches.map((e) => ({ value: e.id, label: `${e.n} (${e.id})` }))
->>>>>>> ff6cb7590ad133091dbf4e829f9cfff1402d804d
           ]}
         />
 
@@ -222,7 +208,6 @@ export default function AdminPage() {
       </section>
 
       <section aria-labelledby="new-h" className="card space-y-4 p-4">
-<<<<<<< HEAD
         <h2 id="new-h" className="text-lg font-semibold">
           2. Yangi mavzu qo‘shish
         </h2>
@@ -238,21 +223,10 @@ export default function AdminPage() {
           label="Bo‘lim"
           value={nw.section}
           onChange={(e) => setNw({ ...nw, section: e.target.value as SectionId })}
-=======
-        <h2 id="new-h" className="text-lg font-semibold">2. Yangi mavzu qo‘shish</h2>
-        <InputField label="ID (lotin, kichik harf, «-»)" value={nw.id} onChange={(e) => setNw({ ...nw, id: e.target.value })} error={nwError?.field === 'id' ? nwError.error : undefined} maxLength={61} />
-        
-        {/* ИСПРАВЛЕНО ЗДЕСЬ: используем options вместо <option> */}
-        <SelectField 
-          label="Bo‘lim" 
-          value={nw.section} 
-          onChange={(e) => setNw({ ...nw, section: e.target.value as SectionId })} 
->>>>>>> ff6cb7590ad133091dbf4e829f9cfff1402d804d
           error={nwError?.field === 'section' ? nwError.error : undefined}
           options={SECTIONS.map((s) => ({ value: s.id, label: s.title }))}
         />
 
-<<<<<<< HEAD
         <InputField
           label="Nomi"
           value={nw.n}
@@ -267,10 +241,6 @@ export default function AdminPage() {
           error={nwError?.field === 'ta' ? nwError.error : undefined}
           maxLength={500}
         />
-=======
-        <InputField label="Nomi" value={nw.n} onChange={(e) => setNw({ ...nw, n: e.target.value })} error={nwError?.field === 'n' ? nwError.error : undefined} maxLength={200} />
-        <InputField label="Qisqa tavsif" value={nw.ta} onChange={(e) => setNw({ ...nw, ta: e.target.value })} error={nwError?.field === 'ta' ? nwError.error : undefined} maxLength={500} />
->>>>>>> ff6cb7590ad133091dbf4e829f9cfff1402d804d
         {fieldsFor(nw.section)
           .filter((f) => f.key !== 'n' && f.key !== 'ta')
           .map(({ key, label }) => {
