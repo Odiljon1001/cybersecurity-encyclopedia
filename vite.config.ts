@@ -1,11 +1,11 @@
-/// <reference types="vitest" />
-import { defineConfig } from 'vite';
+import { defineConfig } from 'vitest/config';
 import react from '@vitejs/plugin-react';
 import { fileURLToPath, URL } from 'node:url';
+import type { PluginOption } from 'vite';
 
 export default defineConfig({
   base: './',
-  plugins: [react()],
+  plugins: [react()] as PluginOption[],
   resolve: {
     alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
   },
