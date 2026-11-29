@@ -6,7 +6,16 @@ import { useAuthStore } from '@/store/auth';
 import { renderAt } from '@/test/renderApp';
 
 const login = () => {
-  const base = { login: 't', fio: 'Test User', yonalish: 'Kiberxavfsizlik', kurs: '1', xp: 0, read: [], labs: [], createdAt: '2026-01-01' };
+  const base = {
+    login: 't',
+    fio: 'Test User',
+    yonalish: 'Kiberxavfsizlik',
+    kurs: '1',
+    xp: 0,
+    read: [],
+    labs: [],
+    createdAt: '2026-01-01',
+  };
   window.localStorage.setItem('enc.users.v1', JSON.stringify([{ ...base, salt: 's', hash: 'h' }]));
   useAuthStore.setState({ user: base });
 };
@@ -17,8 +26,10 @@ const group = (q: string) => within(screen.getByRole('group', { name: q }));
 describe('Kripto laboratoriya sahifasi', () => {
   it('ro‘yxatda 11 ta laboratoriya ko‘rinadi', async () => {
     renderAt('/kripto');
-    expect(await screen.findByRole('heading', { level: 1, name: 'Kripto laboratoriyalar' })).toBeInTheDocument();
-    expect(screen.getAllByRole('heading', { level: 2 })).toHaveLength(11);
+    expect(
+      await screen.findByRole('heading', { level: 1, name: 'Kripto laboratoriyalar' }),
+    ).toBeInTheDocument();
+    expect(screen.getAllByRole('heading', { level: 2 })).toHaveLength(12);
   });
 
   it('A7: standart qiymatlar bilan RSA 10 bosqichini hisoblaydi', async () => {
@@ -58,7 +69,9 @@ describe('Kripto laboratoriya sahifasi', () => {
     renderAt('/kripto/A1');
     await screen.findByRole('group', { name: lab.quiz.q });
     const correctText = lab.quiz.options[lab.quiz.answer] as string;
-    await user.click(group(lab.quiz.q).getByRole('button', { name: new RegExp(`^${esc(correctText)}`) }));
+    await user.click(
+      group(lab.quiz.q).getByRole('button', { name: new RegExp(`^${esc(correctText)}`) }),
+    );
     expect(useAuthStore.getState().user?.xp).toBe(50);
     expect(useAuthStore.getState().user?.labs).toContain('crypto-A1');
   });
@@ -70,7 +83,9 @@ describe('Kripto laboratoriya sahifasi', () => {
     renderAt('/kripto/A1');
     await screen.findByRole('group', { name: lab.quiz.q });
     const wrongText = lab.quiz.options[(lab.quiz.answer + 1) % lab.quiz.options.length] as string;
-    await user.click(group(lab.quiz.q).getByRole('button', { name: new RegExp(`^${esc(wrongText)}`) }));
+    await user.click(
+      group(lab.quiz.q).getByRole('button', { name: new RegExp(`^${esc(wrongText)}`) }),
+    );
     expect(screen.getByText('Noto‘g‘ri tanlov')).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: /Qayta urinish/ }));
     expect(screen.queryByText('Noto‘g‘ri tanlov')).not.toBeInTheDocument();
