@@ -1,0 +1,91 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg: 220 20% 97%;
+    --surface: 0 0% 100%;
+    --surface-2: 220 20% 95%;
+    --fg: 224 30% 12%;
+    --muted: 222 12% 36%;
+    --line: 220 14% 88%;
+    --accent: 231 55% 44%;
+    --accent-soft: 231 70% 95%;
+    --accent-fg: 0 0% 100%;
+    --good: 152 62% 26%;
+    --good-soft: 150 50% 93%;
+    --bad: 0 66% 40%;
+    --bad-soft: 0 80% 96%;
+    --warn: 30 90% 29%;
+    --warn-soft: 40 90% 92%;
+    --shadow: 224 40% 10%;
+  }
+  .dark {
+    --bg: 224 25% 8%;
+    --surface: 224 22% 12%;
+    --surface-2: 224 20% 16%;
+    --fg: 220 20% 94%;
+    --muted: 220 12% 70%;
+    --line: 224 16% 22%;
+    --accent: 231 90% 76%;
+    --accent-soft: 231 40% 20%;
+    --accent-fg: 224 30% 8%;
+    --good: 150 55% 62%;
+    --good-soft: 150 40% 14%;
+    --bad: 0 85% 74%;
+    --bad-soft: 0 40% 16%;
+    --warn: 38 90% 66%;
+    --warn-soft: 38 50% 16%;
+    --shadow: 0 0% 0%;
+  }
+  /* Bo‘lim rangi: faqat urg‘u (accent) tokenlari almashadi */
+  [data-section='atk'] { --accent: 350 65% 42%; --accent-soft: 350 80% 96%; }
+  [data-section='crypt'] { --accent: 262 52% 45%; --accent-soft: 262 70% 96%; }
+  [data-section='proto'] { --accent: 190 85% 29%; --accent-soft: 190 70% 94%; }
+  [data-section='fw'] { --accent: 20 80% 36%; --accent-soft: 25 90% 94%; }
+  [data-section='tl'] { --accent: 172 80% 23%; --accent-soft: 170 55% 93%; }
+  [data-section='fund'] { --accent: 205 80% 33%; --accent-soft: 205 80% 95%; }
+  [data-section='std'] { --accent: 231 55% 44%; --accent-soft: 231 70% 95%; }
+  .dark[data-section='atk'], .dark [data-section='atk'] { --accent: 350 90% 76%; --accent-soft: 350 40% 20%; }
+  .dark [data-section='crypt'] { --accent: 262 85% 80%; --accent-soft: 262 35% 22%; }
+  .dark [data-section='proto'] { --accent: 190 75% 64%; --accent-soft: 190 45% 16%; }
+  .dark [data-section='fw'] { --accent: 25 90% 68%; --accent-soft: 25 45% 18%; }
+  .dark [data-section='tl'] { --accent: 170 60% 62%; --accent-soft: 170 40% 15%; }
+  .dark [data-section='fund'] { --accent: 205 85% 68%; --accent-soft: 205 45% 18%; }
+  .dark [data-section='std'] { --accent: 231 90% 76%; --accent-soft: 231 40% 20%; }
+
+  /* Yupqa, mavzuga mos skrollbarlar (Firefox va Chromium) */
+  * { scrollbar-width: thin; scrollbar-color: hsl(var(--line)) transparent; }
+  *::-webkit-scrollbar { width: 8px; height: 8px; }
+  *::-webkit-scrollbar-track { background: transparent; }
+  *::-webkit-scrollbar-thumb { background: hsl(var(--line)); border-radius: 9999px; }
+  *::-webkit-scrollbar-thumb:hover { background: hsl(var(--muted)); }
+
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  body {
+    @apply bg-bg font-sans text-fg antialiased;
+    min-height: 100dvh;
+  }
+  *:focus-visible { @apply outline-2 outline-offset-2 outline-accent; outline-style: solid; }
+  ::selection { @apply bg-accent-soft; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  .card { @apply rounded-lg border border-line bg-surface shadow-card; }
+  .skeleton { @apply relative overflow-hidden rounded-md bg-surface-2; }
+  .skeleton::after {
+    content: '';
+    @apply absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-fg/5 to-transparent;
+    animation: shimmer 1.4s infinite;
+  }
+}
