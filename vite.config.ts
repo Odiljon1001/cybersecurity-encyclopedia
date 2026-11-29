@@ -1,11 +1,10 @@
-/// <reference types="vitest" />
-import { defineConfig } from 'vite';
+import { defineConfig } from 'vitest/config'; // <-- ИМПОРТ ИЗ VITEST
 import react from '@vitejs/plugin-react';
 import { fileURLToPath, URL } from 'node:url';
 
 export default defineConfig({
   base: './',
-  plugins: [react()],
+  plugins: [react()] as any, // <-- Приведение к any обходит конфликт типов
   resolve: {
     alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
   },
