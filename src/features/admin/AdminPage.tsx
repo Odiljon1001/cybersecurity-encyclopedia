@@ -166,7 +166,6 @@ export default function AdminPage() {
           maxLength={60}
         />
 
-        {/* ИСПРАВЛЕНО ЗДЕСЬ: используем options вместо <option> */}
         <SelectField
           label={`Mavzu (${matches.length} ta ko‘rsatilmoqda)`}
           value={selectedId}
@@ -220,7 +219,6 @@ export default function AdminPage() {
           maxLength={61}
         />
 
-        {/* ИСПРАВЛЕНО ЗДЕСЬ: используем options вместо <option> */}
         <SelectField
           label="Bo‘lim"
           value={nw.section}
@@ -339,4 +337,3 @@ export default function AdminPage() {
     </div>
   );
 }
-
