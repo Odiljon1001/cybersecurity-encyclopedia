@@ -110,3 +110,4 @@ Ma’lumotlar bazasi yo‘q. Mavzularni o‘zgartirish, qo‘shish va yashirish 
 **Qulay yo‘l:** saytdagi `/#/admin` sahifasi (menyuda yo‘q) shu faylni formada tayyorlab beradi. U **faqat sizning brauzeringizda** qoralama saqlaydi, saytni hammaga o‘zgartirmaydi. Natijani `content/overrides.json` ga qo‘yib, GitHub’ga yuklang: Actions saytni qayta quradi. Avval mavjud faylni «Mavjud faylni yuklash» orqali oching, aks holda eski tahrirlar qoralamada bo‘lmaydi.
 
 Cheklov: muharrir faqat mavzularni tahrirlaydi; atamalar, mashqlar, stsenariylar va kod namunalari hali `legacy/` fayllarida tahrirlanadi.
+"# cybersecurity-encyclopedia" 
